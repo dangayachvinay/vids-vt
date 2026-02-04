@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For Vidushi ❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Georgia", serif;
+      background: linear-gradient(135deg, #fff0f5, #ffe4e1);
+      color: #4a2c2a;
+      text-align: center;
+      padding: 24px;
+    }
+
+    h1 {
+      font-size: 2.6rem;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      margin-bottom: 32px;
+    }
+
+    .card {
+      background: #ffffff;
+      margin: 18px auto;
+      padding: 22px;
+      max-width: 520px;
+      border-radius: 20px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+      opacity: 0.35;
+      transition: all 0.4s ease;
+    }
+
+    .card.active {
+      opacity: 1;
+      transform: scale(1.02);
+    }
+
+    .day {
+      font-weight: bold;
+      font-size: 1.1rem;
+      margin-bottom: 12px;
+    }
+
+    .locked {
+      color: #999;
+      font-style: italic;
+    }
+
+    .footer {
+      margin-top: 40px;
+      font-size: 0.95rem;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>For Vidushi ❤️</h1>
+
+  <div class="subtitle">
+    For the woman I chose on <b>14th February</b><br>
+    and married on <b>4th December</b>
+  </div>
+
+  <div id="cards"></div>
+
+  <div class="footer">
+    Made with love, for Vids 🌹
+  </div>
+
+  <script>
+    // Valentine surprises
+    const surprises = [
+      {
+        day: 7,
+        title: "🌹 Rose Day",
+        message: "Some love stories begin slowly. Ours began the moment I saw you. Look around… your rose is waiting."
+      },
+      {
+        day: 8,
+        title: "💍 Propose Day",
+        message: "If I had to ask again, my answer would still be you. Every lifetime."
+      },
+      {
+        day: 9,
+        title: "🍫 Chocolate Day",
+        message: "Sweet things remind me of you. Life tastes better with you in it."
+      },
+      {
+        day: 10,
+        title: "🧸 Teddy Day",
+        message: "When I can’t hold you, let this remind you my arms are always yours."
+      },
+      {
+        day: 11,
+        title: "💌 Promise Day",
+        message: "I promise to choose you on easy days and hold you tighter on hard ones. Pack your bags, Vids."
+      },
+      {
+        day: 12,
+        title: "🤗 Hug Day – Goa 🌴",
+        message: "This hug comes with waves, moonlight, and the warmth of being exactly where we’re meant to be."
+      },
+      {
+        day: 13,
+        title: "💋 Kiss Day",
+        message: "Tonight isn’t about plans or places. It’s about us. Just like it always has been."
+      },
+      {
+        day: 14,
+        title: "❤️ Valentine’s Day",
+        message: "I first saw you on 14th February. That day, I knew. 4th December made it forever. Thank you for being my today, my always, my Vidushi ❤️"
+      }
+    ];
+
+    // Get current date
+    const today = new Date();
+    const currentYear = today.getFullYear();
+
+    // February = 1 (0-based index)
+    const FEBRUARY = 1;
+
+    const container = document.getElementById("cards");
+
+    // Create cards
+    surprises.forEach(item => {
+
+      const unlockDate = new Date(currentYear, FEBRUARY, item.day);
+      const card = document.createElement("div");
+      card.className = "card";
+
+      if (today >= unlockDate) {
+        card.classList.add("active");
+
+        card.innerHTML = `
+          <div class="day">${item.title}</div>
+          <p>${item.message}</p>
+        `;
+
+      } else {
+
+        card.innerHTML = `
+          <div class="day">${item.title}</div>
+          <p class="locked">Unlocks on ${item.day} February ❤️</p>
+        `;
+      }
+
+      container.appendChild(card);
+    });
+  </script>
+
+</body>
+</html>
